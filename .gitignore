@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.env.local
+.DS_Store
+dist/
+build/
+*.db
+*.sqlite
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+.parcel-cache

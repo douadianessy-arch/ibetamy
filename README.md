@@ -1,243 +1,121 @@
-# 🚕 Mali Taxi - Plateforme de Réservation
+# Ikawari — Transferts d'argent et de crédit vers le Mali
 
-Une application web complète pour réserver des taxis et motos-taxis au Mali avec système de paiement flexible et gestion dynamique des prix.
+Plateforme fintech moderne pour l'envoi d'argent et de crédit mobile vers le Mali,
+avec intégration **Orange Money**, paiements **Visa / Mastercard** via **Stripe**,
+et des frais fixes compétitifs de **1 € par transaction**.
 
-## 🌟 Fonctionnalités
+---
 
-### Côté Client 👤
-- **Créer une réservation** avec localisation départ/arrivée
-- **Choisir le type** de véhicule (Taxi 5000 XOF / Moto-taxi 2500 XOF)
-- **Ajuster les prix** dynamiquement (±20% du prix de base)
-- **Choisir le paiement**:
-  - 💳 Carte bancaire
-  - 📱 Orange Money
-  - 💵 Espèces
-- **Voir les chauffeurs** en temps réel
-- **Historique des réservations**
+## Stack technique
 
-### Côté Chauffeur 🚗
-- **Mode en ligne/hors ligne**
-- **Voir les commandes disponibles** avec info client
-- **Accepter ou refuser** les commandes
-- **Ajuster les prix** avant acceptation
-- **Gérer les revenus** par commande
-- **Historique des commandes acceptées**
+- **Frontend** : Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion
+- **Backend** : Node.js · Express.js · Prisma ORM · PostgreSQL
+- **Intégrations** : Stripe (Visa/Mastercard) · Orange Money API
+- **Auth** : NextAuth.js (MFA-ready)
+- **Déploiement** : Vercel (frontend) · AWS EC2/Lambda (backend)
 
-### Sécurité 🔐
-- Authentification JWT
-- Hachage des mots de passe (bcrypt)
-- Validation des entrées
-- CORS configuré
-- Rate limiting sur les connexions
+## Arborescence
 
-## 🚀 Installation
+```
+ikawari/
+├── frontend/          # Next.js 14 (App Router)
+│   ├── src/
+│   │   ├── app/       # Pages et routes
+│   │   ├── components/
+│   │   ├── lib/
+│   │   └── styles/
+│   └── public/
+├── backend/           # Express.js + Prisma
+│   ├── src/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   └── services/  # Stripe, Orange Money
+│   └── prisma/
+└── .env.example
+```
+
+## Démarrage
 
 ### Prérequis
-- Node.js 16+
-- npm
+- Node.js 18+
+- PostgreSQL 14+ (pour la production ; SQLite utilisable en dev)
 
-### Étapes
+### Installation
 
-1. **Aller dans le dossier du projet**
 ```bash
-cd ~/mall-taxi-app
-```
+# À la racine
+cp .env.example .env
 
-2. **Installer les dépendances du backend**
-```bash
+# Backend
 cd backend
 npm install
-```
+npx prisma generate
+npx prisma migrate dev --name init
+npm run dev        # http://localhost:4000
 
-3. **Installer les dépendances du frontend**
-```bash
-cd ../frontend
+# Frontend (nouveau terminal)
+cd frontend
 npm install
+npm run dev        # http://localhost:3000
 ```
 
-## 🏃 Démarrage
+## Fonctionnalités clés
 
-### Option 1: Deux terminaux (Recommandé)
+### Landing
+- Hero premium avec CTA "Commencer un transfert"
+- Section "Comment ça marche" (3 étapes)
+- Services : envoi d'argent, crédit mobile, paiements sécurisés
+- Section confiance (SSL, PCI DSS)
+- Témoignages clients
+- FAQ interactive
+- Formulaire de contact
 
-**Terminal 1 - Backend:**
-```bash
-cd ~/mall-taxi-app/backend
-npm run dev
-```
-Le backend démarre sur `http://localhost:5000`
+### Dashboard utilisateur
+- Historique des transactions avec statut en temps réel
+- Nouveau transfert guidé (argent / crédit)
+- Gestion des bénéficiaires
+- Moyens de paiement (cartes sauvegardées)
+- Paramètres de sécurité (MFA, notifications)
 
-**Terminal 2 - Frontend:**
-```bash
-cd ~/mall-taxi-app/frontend
-npm run dev
-```
-Le frontend démarre sur `http://localhost:3000`
+### Sécurité
+- Chiffrement TLS de bout en bout
+- Architecture PCI DSS ready (aucune donnée carte stockée — tokenisation Stripe)
+- MFA via NextAuth
+- Détection de fraude (règles + seuils)
+- Logs de sécurité persistés en base
 
-### Option 2: Un seul terminal avec background
-```bash
-cd ~/mall-taxi-app/backend && npm run dev &
-cd ../frontend && npm run dev
-```
+## API endpoints (backend)
 
-## 🧪 Tester l'Application
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Inscription |
+| POST | `/api/auth/login` | Connexion |
+| POST | `/api/auth/mfa/verify` | Vérification MFA |
+| GET  | `/api/transactions` | Historique utilisateur |
+| POST | `/api/transactions` | Créer un transfert |
+| GET  | `/api/beneficiaries` | Liste des bénéficiaires |
+| POST | `/api/beneficiaries` | Ajouter un bénéficiaire |
+| POST | `/api/payments/intent` | Stripe PaymentIntent |
+| POST | `/api/orange-money/transfer` | Virement Orange Money |
+| POST | `/api/orange-money/topup` | Recharge crédit mobile |
 
-### 1. Créer un compte Client
-- Aller sur `http://localhost:3000`
-- Cliquer "S'inscrire"
-- Choisir "Client - Je veux réserver"
-- Remplir les infos: email, nom, téléphone, mot de passe
+## Palette & design
 
-### 2. Créer une Réservation
-- Entrer localisation départ/arrivée
-- Choisir type de véhicule
-- Cliquer "Réserver maintenant"
+- **Bleu profond** `#0B2545` — primaire
+- **Bleu accent** `#2A5470 → #4C7D9B` — dégradé hero
+- **Orange vif** `#F46A25` — accent Orange Money
+- **Gris doux** `#F4F6F8`
+- Glassmorphism, glow subtil, bruit 1–2 %
+- Typographie : **Geist Sans** (titres) · **Inter** (texte)
 
-### 3. Ajuster le Prix
-- Utiliser le curseur pour ajuster ±20%
-- Voir le prix final à jour
+## Accessibilité
 
-### 4. Payer
-- Cliquer "Payer maintenant"
-- Choisir le mode de paiement:
-  
-  **Carte Bancaire (test):**
-  - Format: `1234-5678-9012-3456`
-  - Expiry: `12/25`
-  - CVV: `123`
-  
-  **Orange Money (test):**
-  - Téléphone: `6XXXXXXXX` ou `7XXXXXXXX`
-  - PIN: `1234`
-  
-  **Espèces:**
-  - Paiement directement au chauffeur
+- WCAG 2.1 AA
+- Contrastes validés
+- Navigation clavier complète
+- ARIA labels, focus rings visibles
+- Compatibilité lecteurs d'écran
 
-### 5. Créer un compte Chauffeur
-- Se déconnecter
-- Cliquer "S'inscrire"
-- Choisir "Chauffeur - Je veux travailler"
-- Remplir les infos
+## Licence
 
-### 6. Accepter une Commande
-- Cliquer "EN LIGNE" pour devenir actif
-- Voir la commande en attente
-- Ajuster votre prix si désiré
-- Cliquer "Accepter"
-
-## 📱 Endpoints API
-
-### Auth
-- `POST /api/auth/signup` - Créer un compte
-- `POST /api/auth/login` - Se connecter
-
-### Réservations
-- `GET /api/bookings/` - Mes réservations
-- `POST /api/bookings/` - Créer une réservation
-- `PATCH /api/bookings/:id/price` - Ajuster le prix
-- `GET /api/bookings/available` - Commandes disponibles
-
-### Chauffeurs
-- `GET /api/drivers/available-bookings` - Commandes dispo
-- `GET /api/drivers/my-bookings` - Mes commandes
-- `POST /api/drivers/:bookingId/accept` - Accepter
-- `POST /api/drivers/:bookingId/decline` - Refuser
-- `POST /api/drivers/online` - En ligne
-- `POST /api/drivers/offline` - Hors ligne
-
-### Paiements
-- `POST /api/payments/process` - Traiter paiement
-- `GET /api/payments/methods` - Méthodes dispo
-
-## 🗄️ Base de Données
-
-L'application utilise **SQLite** avec les tables:
-- `users` - Comptes clients et chauffeurs
-- `drivers` - Infos chauffeurs
-- `bookings` - Réservations
-- `payments` - Historique paiements
-
-## 🔧 Configuration
-
-Le fichier `.env` contient:
-```
-BACKEND_PORT=5000
-FRONTEND_PORT=3000
-JWT_SECRET=your-secret-key-malitaxi-2024
-NODE_ENV=development
-```
-
-⚠️ **Important**: Changez le `JWT_SECRET` en production!
-
-## 📝 Structure des Données
-
-### Booking
-```json
-{
-  "id": 1,
-  "client_id": 1,
-  "driver_id": 2,
-  "departure_location": "Aéroport",
-  "arrival_location": "Hôtel",
-  "vehicle_type": "taxi",
-  "base_price": 5000,
-  "final_price": 5500,
-  "client_price_adjustment": 500,
-  "driver_price_adjustment": 0,
-  "payment_method": "card",
-  "status": "confirmed"
-}
-```
-
-### Payment
-```json
-{
-  "id": 1,
-  "booking_id": 1,
-  "amount": 5500,
-  "method": "card",
-  "status": "completed"
-}
-```
-
-## 🐛 Troubleshooting
-
-### "Cannot find module 'express'"
-```bash
-cd backend && npm install
-```
-
-### Port 5000 ou 3000 déjà utilisé
-Modifier dans `vite.config.js` (frontend) ou `server.js` (backend)
-
-### Database lock error
-Supprimer `backend/data.db` et relancer
-
-### Paiement ne fonctionne pas
-Vérifier le format des données de paiement:
-- Carte: `XXXX-XXXX-XXXX-XXXX`
-- Orange Money: `6XXXXXXXX` ou `7XXXXXXXX`
-
-## 📊 Flux Complet
-
-```
-Client: Signup → Booking → Adjust Price → Payment → Confirmed
-                    ↓
-Driver: Signup → Online → Accept → See Booking → Revenue
-```
-
-## 🎯 Prochaines Améliorations
-- Intégration Orange Money réelle
-- Géolocalisation avec Google Maps
-- Système d'évaluation
-- Historique et statistiques
-- Notifications push
-- Mode sombre
-- Multilingue (français/bambara)
-
-## 📄 Licence
-MIT
-
-## 👨‍💼 Support
-Pour toute question ou bug, consultez la documentation de l'API.
-
-**Bon développement! 🚀**
+MIT © Ikawari
